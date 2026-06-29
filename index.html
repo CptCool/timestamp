@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UNIX Timestamp Generator</title>
+  <meta name="description" content="Erzeugt einen Code aus der aktuellen UNIX-Zeit (Sekunden), umgerechnet in Hexadezimal, mit vorangestellter Null und frei wählbaren Buchstaben." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Theme sofort anwenden, um Flackern zu vermeiden (Light ist Default) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ts_theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="card">
+    <header class="head">
+      <h1>UNIX&nbsp;Timestamp&nbsp;Generator</h1>
+      <p class="sub">Aktuelle UNIX-Zeit&nbsp;&rarr;&nbsp;Hex&nbsp;&rarr;&nbsp;<code>0</code>&nbsp;davor&nbsp;&rarr;&nbsp;Buchstaben dahinter</p>
+    </header>
+
+    <section class="display" aria-live="polite">
+      <div class="code-label">Code</div>
+      <output id="code" class="code" title="Kompletter Zeitstempel">&nbsp;</output>
+      <div class="parts">
+        <div class="part"><span class="k">Unix (s)</span><span id="unix" class="v">&nbsp;</span></div>
+        <div class="part"><span class="k">Hex</span><span id="hex" class="v">&nbsp;</span></div>
+        <div class="part formula"><span class="k">Aufbau</span><span class="v"><code>0</code> + Hex + Buchstaben</span></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="control">
+        <label for="letters" class="control-label">Angehängte Buchstaben</label>
+        <input id="letters" class="text-input" type="text" inputmode="latin"
+               autocomplete="off" autocapitalize="off" spellcheck="false"
+               maxlength="32" placeholder="abc" aria-describedby="letters-hint" />
+      </div>
+      <p id="letters-hint" class="hint">Nur Buchstaben (a–z). Wird im Browser gespeichert und beim nächsten Besuch vorausgewählt.</p>
+
+      <div class="control">
+        <span class="control-label">Schreibweise</span>
+        <label class="switch" title="Groß-/Kleinschreibung des gesamten Codes umschalten">
+          <span class="switch-end" aria-hidden="true">aa</span>
+          <input type="checkbox" id="caseToggle" role="switch" aria-label="Großschreibung" />
+          <span class="track"><span class="knob"></span></span>
+          <span class="switch-end" aria-hidden="true">AA</span>
+        </label>
+      </div>
+
+      <div class="control">
+        <span class="control-label">Darstellung</span>
+        <label class="switch" title="Zwischen hellem und dunklem Design umschalten">
+          <span class="switch-end" aria-hidden="true">Hell</span>
+          <input type="checkbox" id="themeToggle" role="switch" aria-label="Dunkles Design" />
+          <span class="track"><span class="knob"></span></span>
+          <span class="switch-end" aria-hidden="true">Dunkel</span>
+        </label>
+      </div>
+    </section>
+
+    <button id="copyBtn" class="copy" type="button">In die Zwischenablage kopieren</button>
+    <p id="copyMsg" class="copy-msg" role="status" aria-live="polite"></p>
+
+    <footer class="foot">
+      <a href="impressum.html">Impressum</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/CptCool/timestamp" target="_blank" rel="noopener">Quellcode</a>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

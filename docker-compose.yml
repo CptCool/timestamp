@@ -1,0 +1,16 @@
+name: timestamp
+
+services:
+  web:
+    build: .
+    image: timestamp-web:latest
+    container_name: timestamp-web
+    restart: unless-stopped
+    expose:
+      - "80"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.timestamp.rule=Host(`timestamp.drei-e.tech`)"
+      - "traefik.http.routers.timestamp.entrypoints=websecure"
+      - "traefik.http.routers.timestamp.tls.certresolver=letsencrypt"
+      - "traefik.http.services.timestamp.loadbalancer.server.port=80"

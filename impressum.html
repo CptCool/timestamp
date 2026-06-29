@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Impressum — UNIX Timestamp Generator</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ts_theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="card legal">
+    <a class="back" href="index.html">&larr; Zurück</a>
+    <h1>Impressum</h1>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>
+      Drei E Ingenieurgesellschaft UG (haftungsbeschränkt)<br />
+      Vetschauer Weg 63<br />
+      52072 Aachen<br />
+      Deutschland
+    </p>
+
+    <h2>Vertreten durch</h2>
+    <p>Geschäftsführer: Florian Hillen</p>
+
+    <h2>Kontakt</h2>
+    <p>E-Mail: <a id="email" href="#">[E-Mail-Adresse wird angezeigt]</a></p>
+
+    <h2>Registereintrag</h2>
+    <p>
+      Eintragung im Handelsregister.<br />
+      Registergericht: Amtsgericht Aachen<br />
+      Registernummer: HRB 16750
+    </p>
+
+    <h2>Umsatzsteuer-Identifikationsnummer</h2>
+    <p>
+      Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
+      DE276412544
+    </p>
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>
+      Florian Hillen<br />
+      Drei E Ingenieurgesellschaft UG (haftungsbeschränkt)<br />
+      Vetschauer Weg 63, 52072 Aachen
+    </p>
+
+    <h2>Haftung für Inhalte</h2>
+    <p>
+      Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den
+      allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht
+      verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu
+      forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung
+      der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
+    </p>
+
+    <h2>Haftung für Links</h2>
+    <p>
+      Unser Angebot enthält ggf. Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss
+      haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der
+      verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+    </p>
+
+    <h2>Urheberrecht</h2>
+    <p>
+      Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen
+      Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet.
+    </p>
+
+    <h2>Datenschutz</h2>
+    <p>
+      Diese Seite setzt keine Cookies und kein Tracking ein. Die von Ihnen gewählten Buchstaben sowie die
+      Einstellungen für Schreibweise und Design werden ausschließlich lokal in Ihrem Browser
+      (localStorage) gespeichert und nicht an einen Server übertragen.
+    </p>
+  </main>
+
+  <script>
+    // E-Mail-Adresse erst per JavaScript zusammensetzen (einfacher Spam-Schutz)
+    (function () {
+      var user = 'muehen.atlanten-8l', domain = 'icloud.com';
+      var addr = user + '@' + domain;
+      var a = document.getElementById('email');
+      a.textContent = addr;
+      a.setAttribute('href', 'mailto:' + addr);
+    })();
+  </script>
+</body>
+</html>
